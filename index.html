@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayrık Fonksiyon Laboratuvarı</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Ayrık Fonksiyon Laboratuvarı</h1>
+<nav>
+  <button data-s="s1" class="secili">Fonksiyon analizi</button>
+  <button data-s="s2">Özel fonksiyonlar</button>
+  <button data-s="s3">Büyüme (Big-O)</button>
+</nav>
+
+<section id="s1">
+  <div class="girisler">
+    <label>f(x) = <input id="kural" value="2x+1"></label>
+    <label>A: <input id="a" type="number" value="-3"> ile <input id="b" type="number" value="3"></label>
+    <label>B: <input id="c" type="number" value="-5"> ile <input id="d" type="number" value="7"></label>
+  </div>
+  <p id="sonuc1" class="sonuc" aria-live="polite"></p>
+  <div class="ikili">
+    <div class="tahta"><canvas id="g1"></canvas></div>
+    <div class="tahta"><svg id="ok"></svg></div>
+    <div class="tahta adimlar" id="adimlar"></div>
+    <div class="tahta"><canvas id="g4"></canvas></div>
+  </div>
+</section>
+
+<section id="s2" hidden>
+  <div class="girisler">
+    <label>Tür <select id="tur">
+      <option value="taban">Taban ⌊x⌋</option>
+      <option value="tavan">Tavan ⌈x⌉</option>
+      <option value="mod">x mod n</option>
+      <option value="fak">x!</option>
+    </select></label>
+    <label>x = <input id="x" type="number" step="0.1" value="3.7"></label>
+    <label>n (mod için) <input id="n" type="number" value="5"></label>
+  </div>
+  <p id="sonuc2" class="sonuc" aria-live="polite"></p>
+  <div class="tahta"><canvas id="g2"></canvas></div>
+</section>
+
+<section id="s3" hidden>
+  <div class="girisler">
+    <label>n = <output id="nDeger">10</output> <input id="nn" type="range" min="2" max="30" value="10"></label>
+    <label><input id="log" type="checkbox" checked> Logaritmik ölçek</label>
+  </div>
+  <p id="sonuc3" class="sonuc"></p>
+  <div class="tahta"><canvas id="g3"></canvas></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
